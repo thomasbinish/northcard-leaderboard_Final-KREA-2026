@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NorthCARD Leaderboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        /* Theme Variables Switch Engine - Initial Default Set to Light Mode */
+        body.light-theme {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        body.dark-theme {
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
+
+        /* Screen Logo Frame Light Gray Anchor Styling */
+        .logo-container-bg { background-color: #e2e8f0; }
+        .brand-header-bg { background-color: #1a2530; }
+        .text-gold { color: #f5c21b; }
+        .bg-gold { background-color: #f5c21b; }
+        
+        /* Custom UI Card Theme Styles */
+        body.light-theme .ui-card { background-color: #ffffff; border-color: #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        body.dark-theme .ui-card { background-color: rgba(15, 23, 42, 0.6); border-color: #1e293b; }
+
+        body.light-theme .ui-row:hover { background-color: #f1f5f9; }
+        body.dark-theme .ui-row:hover { background-color: rgba(30, 41, 59, 0.4); }
+
+        body.light-theme .ui-input { background-color: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+        body.dark-theme .ui-input { background-color: #020617; border-color: #334155; color: #f8fafc; }
+
+        body.light-theme .table-header { background-color: #f1f5f9; color: #334155; border-bottom: 2px solid #e2e8f0; }
+        body.dark-theme .table-header { background-color: #1a2530; color: #cbd5e1; }
+
+        /* Premium Scrollbars */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="light-theme min-h-screen antialiased flex flex-col justify-between">
+
+    <div class="w-full flex-grow">
+        
+        <header class="brand-header-bg border-b-4 border-[#f5c21b] shadow-2xl px-4 py-4 sm:px-8 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="logo-container-bg p-1.5 rounded-lg border border-slate-300 shadow-inner flex items-center justify-center">
+                        <img src="NORTH CAROLINA-LOGO-NorthCARD_Square.png" 
+                             alt="NorthCARD Logo" 
+                             class="w-12 h-12 rounded object-cover bg-transparent" 
+                             onerror="this.style.display='none'">
+                    </div>
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                            NorthCARD
+                        </h1>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleColorThemeMode()" class="px-3 py-1.5 rounded-lg border border-slate-700 hover:border-amber-400 text-slate-300 hover:text-[#f5c21b] transition bg-slate-900/60 flex items-center gap-2 text-xs font-bold cursor-pointer shadow-sm">
+                        <i id="themeToggleIcon" class="fa-solid fa-moon"></i> <span id="themeToggleText">Dark Mode</span>
+                    </button>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-[#f5c21b] border border-amber-500/20">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> Academic Cohort: 2026
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+            
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <div class="lg:col-span-5 ui-card border rounded-xl p-5 flex flex-col justify-between shadow-xl transition-colors duration-200">
+                    <div>
+                        <h3 class="text-sm font-bold opacity-70 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-users-rectangle text-[#f5c21b]"></i> Group Standings Matrix
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between bg-slate-500/5 p-2.5 rounded-lg border border-slate-500/10">
+                                <div class="flex items-center gap-3">
+                                    <span class="flex w-7 h-7 rounded-full bg-[#f5c21b] text-slate-950 items-center justify-center font-black text-xs shadow-sm">1st</span>
+                                    <span class="text-sm font-bold">Team H & Team I <span class="text-xs font-normal opacity-60">(Tied)</span></span>
+                                </div>
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-500/10 text-[#f5c21b]">First</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-slate-500/5 p-2.5 rounded-lg border border-slate-500/10">
+                                <div class="flex items-center gap-3">
+                                    <span class="flex w-7 h-7 rounded-full bg-slate-400 text-slate-950 items-center justify-center font-black text-xs shadow-sm">2nd</span>
+                                    <span class="text-sm font-bold">Team D & Team J <span class="text-xs font-normal opacity-60">(Tied)</span></span>
+                                </div>
+                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-500/10 opacity-80">Second</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-slate-500/5 p-2.5 rounded-lg border border-slate-500/10">
+                                <div class="flex items-center gap-3">
+                                    <span class="flex w-7 h-7 rounded-full bg-amber-700 text-amber-100 items-center justify-center font-black text-xs shadow-sm">3rd</span>
+                                    <span class="text-sm font-bold">Team E</span>
+                                </div>
+                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-500/10 opacity-80">Third</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-6 sm:pt-0">
+                    
+                    <div class="ui-card border rounded-xl p-5 text-center relative shadow-lg transition-colors duration-200">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-slate-400 text-slate-950 font-black text-sm flex items-center justify-center border-2 shadow">2</div>
+                        <h4 class="font-bold text-sm mt-1 truncate">Nihal Singh</h4>
+                        <p class="text-[11px] opacity-60 font-mono">MBA202527-073</p>
+                        <div class="text-2xl font-black my-1 opacity-90">90.46%</div>
+                        <span class="inline-block text-[9px] px-1.5 py-0.5 rounded font-bold bg-slate-500/10 text-amber-600 uppercase tracking-tight">Team I</span>
+                    </div>
+
+                    <div class="ui-card border-2 border-[#f5c21b] rounded-xl p-6 text-center relative shadow-2xl transform sm:-translate-y-2 transition-colors duration-200 bg-gradient-to-b from-amber-500/5 to-transparent">
+                        <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#f5c21b] text-slate-950 font-black text-base flex items-center justify-center border-4 shadow-md"><i class="fa-solid fa-crown text-xs"></i></div>
+                        <h4 class="font-black text-base mt-1 truncate">Lakshmi Priya</h4>
+                        <p class="text-[11px] text-amber-600 font-mono font-bold">MBA202527-179</p>
+                        <div class="text-4xl font-black text-[#f5c21b] my-1">91.84%</div>
+                        <span class="inline-block text-[9px] px-1.5 py-0.5 rounded font-black bg-[#f5c21b]/10 text-[#f5c21b] uppercase tracking-tight">Team H</span>
+                    </div>
+
+                    <div class="ui-card border rounded-xl p-5 text-center relative shadow-lg transition-colors duration-200">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-amber-700 text-amber-100 font-black text-sm flex items-center justify-center border-2 shadow">3</div>
+                        <h4 class="font-bold text-sm mt-1 truncate">Purvi Lodha</h4>
+                        <p class="text-[11px] opacity-60 font-mono">MBA202527-099</p>
+                        <div class="text-2xl font-black text-amber-600 my-1">90.40%</div>
+                        <span class="inline-block text-[9px] px-1.5 py-0.5 rounded font-bold bg-slate-500/10 opacity-70 uppercase tracking-tight">Team D</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="ui-card border rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-md transition-colors duration-200">
+                <div class="relative w-full md:w-96">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none opacity-50">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </span>
+                    <input type="text" id="cohortSearchInput" oninput="processSearchQuery()" 
+                           placeholder="Search student records by name or roll code..." 
+                           class="ui-input w-full pl-9 pr-4 py-2 border rounded-lg text-xs font-medium focus:outline-none focus:border-[#f5c21b] transition">
+                </div>
+
+                <div class="w-full md:w-auto flex items-center justify-end">
+                    <button onclick="executeGlobalDataPrint()" 
+                            class="w-full md:w-auto px-5 py-2 text-xs font-bold rounded-lg bg-[#f5c21b] text-slate-950 hover:bg-amber-400 transition flex items-center justify-center gap-2 shadow-md cursor-pointer">
+                        <i class="fa-solid fa-print"></i> Export Full Register (PDF)
+                    </button>
+                </div>
+            </section>
+
+            <section class="ui-card border rounded-xl overflow-hidden shadow-xl transition-colors duration-200">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="table-header text-[11px] font-bold tracking-wider uppercase">
+                                <th class="px-4 py-4 text-center w-16">Rank</th>
+                                <th class="px-6 py-4">Student Profile Identity</th>
+                                <th class="px-4 py-4 text-center w-20">Group</th>
+                                <th class="px-6 py-4">Assigned Research Capstone Agenda</th>
+                                <th class="px-4 py-4 text-center w-28">Total Score</th>
+                                <th class="px-6 py-4 text-center w-36">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardDataBody" class="divide-y divide-slate-500/10 text-xs">
+                            </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-slate-500/5 px-6 py-4 border-t border-slate-500/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-xs opacity-60 font-medium" id="paginationMetricsCounter">
+                        Processing index matrix variables...
+                    </div>
+                    <div class="flex items-center gap-1" id="paginationControlPills">
+                        </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="border-t border-slate-500/10 bg-slate-500/5 text-center py-4 text-[10px] opacity-40 font-bold uppercase tracking-widest select-none">
+        ©2026. All Rights Reserved. NorthCARD.
+    </footer>
+
+    <script>
+        const studentDatasetArray = [
+  {"name":"Lakshmi Priya","roll":"MBA202527-179","group":"H","total":91.84,"cert_id":"DT-2026-COMP-001","team_tier":"First","appreciation":"","project":"Investment Attractiveness Index: Where Should Global Businesses Invest Next?","capstone_eval":72.95,"capstone_score":42.5,"test_score":30.45,"test_breakdown":"30.45 [FDS: 45.0, SL&UL: 42.0]","attendance":8.89,"rank":1},
+  {"name":"Nihal Singh","roll":"MBA202527-073","group":"I","total":90.46,"cert_id":"DT-2026-COMP-002","team_tier":"First","appreciation":"","project":"Sovereign Macro-Stress Early Warning System","capstone_eval":71.2,"capstone_score":42.5,"test_score":28.7,"test_breakdown":"28.70 [FDS: 37.0, SL&UL: 45.0]","attendance":9.26,"rank":2},
+  {"name":"Purvi Lodha","roll":"MBA202527-099","group":"D","total":90.4,"cert_id":"DT-2026-COMP-003","team_tier":"Second","appreciation":"","project":"Currency Regime Assessment & Exchange Rate Prediction Framework","capstone_eval":70.77,"capstone_score":39.62,"test_score":31.15,"test_breakdown":"31.15 [FDS: 44.0, SL&UL: 45.0]","attendance":9.63,"rank":3},
+  {"name":"Anant Batwal","roll":"MBA202527-066","group":"H","total":90.15,"cert_id":"DT-2026-COMP-004","team_tier":"First","appreciation":"","project":"Investment Attractiveness Index: Where Should Global Businesses Invest Next?","capstone_eval":70.15,"capstone_score":42.5,"test_score":27.65,"test_breakdown":"27.65 [FDS: 35.0, SL&UL: 44.0]","attendance":10.0,"rank":4},
+  {"name":"Pratham Sharma","roll":"MBA202527-253","group":"H","total":89.8,"cert_id":"DT-2026-COMP-005","team_tier":"First","appreciation":"","project":"Investment Attractiveness Index: Where Should Global Businesses Invest Next?","capstone_eval":69.8,"capstone_score":42.5,"test_score":27.3,"test_breakdown":"27.30 [FDS: 37.0, SL&UL: 41.0]","attendance":10.0,"rank":5},
+  {"name":"Supriya Sahu","roll":"MBA202527-157","group":"H","total":89.06,"cert_id":"DT-2026-COMP-006","team_tier":"First","appreciation":"","project":"Investment Attractiveness Index: Where Should Global Businesses Invest Next?","capstone_eval":69.8,"capstone_score":42.5,"test_score":27.3,"test_breakdown":"27.30 [FDS: 35.0, SL&UL: 43.0]","attendance":9.26,"rank":6},
+  {"name":"Riddhi Gamoth","roll":"MBA202527-175","group":"E","total":88.88,"cert_id":"DT-2026-COMP-007","team_tier":"Third","appreciation":"","project":"India's Agri-Food Trade: Predictive Analytics for Supply Chain Resilience","capstone_eval":69.25,"capstone_score":39.5,"test_score":29.75,"test_breakdown":"29.75 [FDS: 42.0, SL&UL: 43.0]","attendance":9.63,"rank":7},
+  {"name":"Krishanu Singh","roll":"MBA220527-063","group":"E","total":88.49,"cert_id":"DT-2026-COMP-008","team_tier":"Third","appreciation":"","project":"India's Agri-Food Trade: Predictive Analytics for Supply Chain Resilience","capstone_eval":69.6,"capstone_score":39.5,"test_score":30.1,"test_breakdown":"30.10 [FDS: 42.0, SL&UL: 44.0]","attendance":8.89,"rank":8},
+  {"name":"Akanksha Singh","roll":"MBA202527-004","group":"D","total":88.32,"cert_id":"DT-2026-COMP-009","team_tier":"Second","appreciation":"","project":"Currency Regime Assessment & Exchange Rate Prediction Framework","capstone_eval":68.32,"capstone_score":39.62,"test_score":28.7,"test_breakdown":"28.70 [FDS: 40.0, SL&UL: 42.0]","attendance":10.0,"rank":9},
+  {"name":"Yuvraj Singh Shekhawat","roll":"MBA202527-244","group":"J","total":88.3,"cert_id":"DT-2026-COMP-010","team_tier":"Second","appreciation":"","project":"IMF Financial Soundness Indicators (FSIC) Financial Stress & Stability Analysis of Global Banking Systems","capstone_eval":68.67,"capstone_score":39.62,"test_score":29.05,"test_breakdown":"29.05 [FDS: 37.0, SL&UL: 46.0]","attendance":9.63,"rank":10},
+  {"name":"Atul Kumar Jaiswal","roll":"MBA202527-189","group":"E","total":88.2,"cert_id":"DT-2026-COMP-011","team_tier":"Third","appreciation":"Yes","project":"India's Agri-Food Trade: Predictive Analytics for Supply Chain Resilience","capstone_eval":68.2,"capstone_score":39.5,"test_score":28.7,"test_breakdown":"28.70 [FDS: 37.0, SL&UL: 45.0]","attendance":10.0,"rank":11},
+  {"name":"Yash Agarwal","roll":"MBA202527-098","group":"H","total":88.05,"cert_id":"DT-2026-COMP-012","team_tier":"First","appreciation":"Yes","project":"Investment Attractiveness Index: Where Should Global Businesses Invest Next?","capstone_eval":68.05,"capstone_score":42.5,"test_score":25.55,"test_breakdown":"25.55 [FDS: 38.0, SL&UL: 35.0]","attendance":10.0,"rank":12},
+  {"name":"Sumukh S","roll":"MBA202527-237","group":"H","total":88.05,"cert_id":"DT-2026-COMP-013","team_tier":"First","appreciation":"","project":"Investment Attractiveness Index: Where Should Global Businesses Invest Next?","capstone_eval":68.05,"capstone_score":42.5,"test_score":25.55,"test_breakdown":"25.55 [FDS: 38.0, SL&UL: 35.0]","attendance":10.0,"rank":13},
+  {"name":"Tirthankar Baruah","roll":"MBA202527-062","group":"I","total":88.03,"cert_id":"DT-2026-COMP-014","team_tier":"First","appreciation":"Yes","project":"Sovereign Macro-Stress Early Warning System","capstone_eval":68.4,"capstone_score":42.5,"test_score":25.9,"test_breakdown":"25.90 [FDS: 33.0, SL&UL: 41.0]","attendance":9.63,"rank":14},
+  {"name":"Prince Khatti","roll":"MBA202527-154","group":"J","total":87.97,"cert_id":"DT-2026-COMP-015","team_tier":"Second","appreciation":"","project":"IMF Financial Soundness Indicators (FSIC) Financial Stress & Stability Analysis of Global Banking Systems","capstone_eval":67.97,"capstone_score":39.62,"test_score":28.35,"test_breakdown":"28.35 [FDS: 37.0, SL&UL: 44.0]","attendance":10.0,"rank":15},
+  {"name":"Niharika Sharma","roll":"MBA202527-070","group":"D","total":87.95,"cert_id":"DT-2026-COMP-016","team_tier":"Second","appreciation":"","project":"Currency Regime Assessment & Exchange Rate Prediction Framework","capstone_eval":68.32,"capstone_score":39.62,"test_score":28.7,"test_breakdown":"28.70 [FDS: 44.0, SL&UL: 38.0]","attendance":9.63,"rank":16},
+  {"name":"Prakashini Gupta","roll":"MBA202527-103","group":"E","total":87.85,"cert_id":"DT-2026-COMP-017","team_tier":"Third","appreciation":"","project":"India's Agri-Food Trade: Predictive Analytics for Supply Chain Resilience","capstone_eval":67.85,"capstone_score":39.5,"test_score":28.35,"test_breakdown":"28.35 [FDS: 41.0, SL&UL: 40.0]","attendance":10.0,"rank":17},
+  {"name":"Bhaskar Arya","roll":"MBA202527-106","group":"I","total":87.66,"cert_id":"DT-2026-COMP-018","team_tier":"First","appreciation":"","project":"Sovereign Macro-Stress Early Warning System","capstone_eval":68.4,"capstone_score":42.5,"test_score":25.9,"test_breakdown":"25.90 [FDS: 32.0, SL&UL: 42.0]","attendance":9.26,"rank":18},
+  {"name":"Vaibhav Acharya","roll":"MBA202527-156","group":"D","total":87.6,"cert_id":"DT-2026-COMP-019","team_tier":"Second","appreciation":"","project":"Currency Regime Assessment & Exchange Rate Prediction Framework","capstone_eval":67.97,"capstone_score":39.62,"test_score":28.35,"test_breakdown":"28.35 [FDS: 41.0, SL&UL: 40.0]","attendance":9.63,"rank":19},
+  {"name":"Deepak Choudhary","roll":"MBA202527-254","group":"J","total":87.58,"cert_id":"DT-2026-COMP-020","team_tier":"Second","appreciation":"Yes","project":"IMF Financial Soundness Indicators (FSIC) Financial Stress & Stability Analysis of Global Banking Systems","capstone_eval":68.32,"capstone_score":39.62,"test_score":28.7,"test_breakdown":"28.70 [FDS: 37.0, SL&UL: 45.0]","attendance":9.26,"rank":20},
+  {"name":"Tannu Devi","roll":"MBA202527-241","group":"J","total":87.58,"cert_id":"DT-2026-COMP-021","team_tier":"Second","appreciation":"","project":"IMF Financial Soundness Indicators (FSIC) Financial Stress & Stability Analysis of Global Banking Systems","capstone_eval":68.32,"capstone_score":39.62,"test_score":28.7,"test_breakdown":"28.70 [FDS: 42.0, SL&UL: 40.0]","attendance":9.26,"rank":21},
+  {"name":"Soubhagya Biswas","roll":"MBA202527-134","group":"E","total":87.5,"cert_id":"DT-2026-COMP-022","team_tier":"Third","appreciation":"","project":"India's Agri-Food Trade: Predictive Analytics for Supply Chain Resilience","capstone_eval":67.5,"capstone_score":39.5,"test_score":28.0,"test_breakdown":"28.00 [FDS: 42.0, SL&UL: 38.0]","attendance":10.0,"rank":22},
+  {"name":"Kamal Dhaker","roll":"MBA202527-257","group":"I","total":87.33,"cert_id":"DT-2026-COMP-023","team_tier":"First","appreciation":"","project":"Sovereign Macro-Stress Early Warning System","capstone_eval":67.7,"capstone_score":42.5,"test_score":25.2,"test_breakdown":"25.20 [FDS: 32.0, SL&UL: 40.0]","attendance":9.63,"rank":23},
+  {"name":"Sayak Sadhukhan","roll":"MBA202527-052","group":"D","total":86.92,"cert_id":"DT-2026-COMP-024","team_tier":"Second","appreciation":"","project":"Currency Regime Assessment & Exchange Rate Prediction Framework","capstone_eval":66.92,"capstone_score":39.62,"test_score":27.3,"test_breakdown":"27.30 [FDS: 37.0, SL&UL: 41.0]","attendance":10.0,"rank":24},
+  {"name":"Mohammed Saqlein Ishaqahmed Mulla","roll":"MBA202527-145","group":"D","total":86.51,"cert_id":"DT-2026-COMP-025","team_tier":"Second","appreciation":"","project":"Currency Regime Assessment & Exchange Rate Prediction Framework","capstone_eval":67.62,"capstone_score":39.62,"test_score":28.0,"test_breakdown":"28.00 [FDS: 37.0, SL&UL: 43.0]","attendance":8.89,"rank":25},
+  {"name":"Kingshuk Banerjee","roll":"MBA202527-088","group":"K","total":86.03,"cert_id":"DT-2026-COMP-026","team_tier":"","appreciation":"","project":"ProphetFX: An Algorithmic Early Warning System for Sovereign Currency Devaluation","capstone_eval":66.4,"capstone_score":35.25,"test_score":31.15,"test_breakdown":"31.15 [FDS: 45.0, SL&UL: 44.0]","attendance":9.63,"rank":26},
+  {"name":"Harish Sagala","roll":"MBA202527-280","group":"H","total":85.95,"cert_id":"DT-2026-COMP-027","team_tier":"First","appreciation":"","project":"Investment Attractiveness Index: Where Should Global Businesses Invest Next?","capstone_eval":65.95,"capstone_score":42.5,"test_score":23.45,"test_breakdown":"23.45 [FDS: 37.0, SL&UL: 30.0]","attendance":10.0,"rank":27},
+  {"name":"Sadhu Venkateswarlu","roll":"MBA202527-286","group":"H","total":85.93,"cert_id":"DT-2026-COMP-028","team_tier":"First","appreciation":"","project":"Investment Attractiveness Index: Where Should Global Businesses Invest Next?","capstone_eval":66.3,"capstone_score":42.5,"test_score":23.8,"test_breakdown":"23.80 [FDS: 38.0, SL&UL: 30.0]","attendance":9.63,"rank":28},
+  {"name":"Harshit Tailor","roll":"MBA202527-018","group":"B","total":85.87,"cert_id":"DT-2026-COMP-029","team_tier":"","appreciation":"","project":"Forecasting Food Commodity Prices in India","capstone_eval":65.87,"capstone_score":36.12,"test_score":29.75,"test_breakdown":"29.75 [FDS: 42.0, SL&UL: 43.0]","attendance":10.0,"rank":29},
+  {"name":"Abhinav Sinha","roll":"MBA202527-006","group":"A","total":85.7,"cert_id":"DT-2026-COMP-030","team_tier":"","appreciation":"Yes","project":"Forecasting National Humanitarian Risk Trajectories","capstone_eval":65.7,"capstone_score":33.5,"test_score":32.2,"test_breakdown":"32.20 [FDS: 47.0, SL&UL: 45.0]","attendance":10.0,"rank":30},
+  {"name":"Vidhi Bundela","roll":"MBA202527-160","group":"B","total":85.52,"cert_id":"DT-2026-COMP-031","team_tier":"","appreciation":"","project":"Forecasting Food Commodity Prices in India","capstone_eval":65.52,"capstone_score":36.12,"test_score":29.4,"test_breakdown":"29.40 [FDS: 40.0, SL&UL: 44.0]","attendance":10.0,"rank":31},
+  {"name":"Ishaan Singh","roll":"MBA202527-169","group":"G","total":85.4,"cert_id":"DT-2026-COMP-032","team_tier":"","appreciation":"","project":"Final Project Report on: IMF Dataset on Consumer Price Index","capstone_eval":65.4,"capstone_score":37.75,"test_score":27.65,"test_breakdown":"27.65 [FDS: 35.0, SL&UL: 44.0]","attendance":10.0,"rank":32},
+  {"name":"Harikishan Sangati","roll":"MBA202527-274","group":"E","total":85.38,"cert_id":"DT-2026-COMP-033","team_tier":"Third","appreciation":"","project":"India's Agri-Food Trade: Predictive Analytics for Supply Chain Resilience","capstone_eval":65.75,"capstone_score":39.5,"test_score":26.25,"test_breakdown":"26.25 [FDS: 35.0, SL&UL: 40.0]","attendance":9.63,"rank":33},
+  {"name":"Aryan Bhansali","roll":"MBA202527-250","group":"J","total":85.17,"cert_id":"DT-2026-COMP-034","team_tier":"Second","appreciation":"","project":"IMF Financial Soundness Indicators (FSIC) Financial Stress & Stability Analysis of Global Banking Systems","capstone_eval":65.17,"capstone_score":39.62,"test_score":25.55,"test_breakdown":"25.55 [FDS: 32.0, SL&UL: 41.0]","attendance":10.0,"rank":34},
+  {"name":"Sneha Shah","roll":"MBA202527-084","group":"G","total":84.7,"cert_id":"DT-2026-COMP-035","team_tier":"","appreciation":"Yes","project":"Final Project Report on: IMF Dataset on Consumer Price Index","capstone_eval":64.7,"capstone_score":37.75,"test_score":26.95,"test_breakdown":"26.95 [FDS: 35.0, SL&UL: 42.0]","attendance":10.0,"rank":35},
+  {"name":"Sagnik Das","roll":"MBA202527-225","group":"C","total":84.61,"cert_id":"DT-2026-COMP-036","team_tier":"","appreciation":"","project":"Commodity Trade Index Analysis and Forecasting Using IMF CTOT Dataset","capstone_eval":65.35,"capstone_score":37.0,"test_score":28.35,"test_breakdown":"28.35 [FDS: 37.0, SL&UL: 44.0]","attendance":9.26,"rank":36},
+  {"name":"Sanjeev Kumar Guttula","roll":"MBA202527-276","group":"I","total":84.2,"cert_id":"DT-2026-COMP-037","team_tier":"First","appreciation":"","project":"Sovereign Macro-Stress Early Warning System","capstone_eval":64.2,"capstone_score":42.5,"test_score":21.7,"test_breakdown":"21.70 [FDS: 32.0, SL&UL: 30.0]","attendance":10.0,"rank":37},
+  {"name":"Vikas Upadhyay","roll":"MBA202527-264","group":"E","total":84.0,"cert_id":"DT-2026-COMP-038","team_tier":"Third","appreciation":"","project":"India's Agri-Food Trade: Predictive Analytics for Supply Chain Resilience","capstone_eval":64.0,"capstone_score":39.5,"test_score":24.5,"test_breakdown":"24.50 [FDS: 32.0, SL&UL: 38.0]","attendance":10.0,"rank":38},
+  {"name":"Praveen Sharma","roll":"MBA202527-028","group":"C","total":83.85,"cert_id":"DT-2026-COMP-039","team_tier":"","appreciation":"","project":"Commodity Trade Index Analysis and Forecasting Using IMF CTOT Dataset","capstone_eval":65.7,"capstone_score":37.0,"test_score":28.7,"test_breakdown":"28.70 [FDS: 37.0, SL&UL: 45.0]","attendance":8.15,"rank":39},
+  {"name":"Chinni Sumanth","roll":"MBA202527-289","group":"H","total":83.85,"cert_id":"DT-2026-COMP-040","team_tier":"First","appreciation":"","project":"Investment Attractiveness Index: Where Should Global Businesses Invest Next?","capstone_eval":63.85,"capstone_score":42.5,"test_score":21.35,"test_breakdown":"21.35 [FDS: 38.0, SL&UL: 23.0]","attendance":10.0,"rank":40},
+  {"name":"SAI CHARAN VANKARAKUNTA","roll":"MBA202527-288","group":"J","total":83.75,"cert_id":"DT-2026-COMP-041","team_tier":"Second","appreciation":"","project":"IMF Financial Soundness Indicators (FSIC) Financial Stress & Stability Analysis of Global Banking Systems","capstone_eval":64.12,"capstone_score":39.62,"test_score":24.5,"test_breakdown":"24.50 [FDS: 32.0, SL&UL: 38.0]","attendance":9.63,"rank":41},
+  {"name":"Ayush Gulia","roll":"MBA202527-109","group":"B","total":83.75,"cert_id":"DT-2026-COMP-042","team_tier":"","appreciation":"","project":"Forecasting Food Commodity Prices in India","capstone_eval":64.12,"capstone_score":36.12,"test_score":28.0,"test_breakdown":"28.00 [FDS: 40.0, SL&UL: 40.0]","attendance":9.63,"rank":42},
+  {"name":"Abhishek Patel","roll":"MBA202527-128","group":"F","total":83.72,"cert_id":"DT-2026-COMP-043","team_tier":"","appreciation":"","project":"Sovereign Financial Distress Early Warning System Using IMF Fund Accounts","capstone_eval":63.72,"capstone_score":37.12,"test_score":26.6,"test_breakdown":"26.60 [FDS: 31.0, SL&UL: 45.0]","attendance":10.0,"rank":43},
+  {"name":"Divyansh Tiwari","roll":"MBA202527-020","group":"F","total":83.72,"cert_id":"DT-2026-COMP-044","team_tier":"","appreciation":"","project":"Sovereign Financial Distress Early Warning System Using IMF Fund Accounts","capstone_eval":63.72,"capstone_score":37.12,"test_score":26.6,"test_breakdown":"26.60 [FDS: 33.0, SL&UL: 43.0]","attendance":10.0,"rank":44},
+  {"name":"Raghav Arora","roll":"MBA202527-261","group":"F","total":83.7,"cert_id":"DT-2026-COMP-045","team_tier":"","appreciation":"","project":"Sovereign Financial Distress Early Warning System Using IMF Fund Accounts","capstone_eval":64.07,"capstone_score":37.12,"test_score":26.95,"test_breakdown":"26.95 [FDS: 39.0, SL&UL: 38.0]","attendance":9.63,"rank":45},
+  {"name":"ANIKET SINGH","roll":"MBA202527-068","group":"C","total":83.58,"cert_id":"DT-2026-COMP-046","team_tier":"","appreciation":"Yes","project":"Commodity Trade Index Analysis and Forecasting Using IMF CTOT Dataset","capstone_eval":63.95,"capstone_score":37.0,"test_score":26.95,"test_breakdown":"26.95 [FDS: 35.0, SL&UL: 42.0]","attendance":9.63,"rank":46},
+  {"name":"Adwaith R K Nair","roll":"MBA202527-113","group":"K","total":83.56,"cert_id":"DT-2026-COMP-047","team_tier":"","appreciation":"Yes","project":"ProphetFX: An Algorithmic Early Warning System for Sovereign Currency Devaluation","capstone_eval":64.3,"capstone_score":35.25,"test_score":29.05,"test_breakdown":"29.05 [FDS: 45.0, SL&UL: 38.0]","attendance":9.26,"rank":47},
+  {"name":"Pulkit Dube","roll":"MBA202527-069","group":"I","total":83.5,"cert_id":"DT-2026-COMP-048","team_tier":"First","appreciation":"","project":"Sovereign Macro-Stress Early Warning System","capstone_eval":63.5,"capstone_score":42.5,"test_score":21.0,"test_breakdown":"21.00 [FDS: 20.0, SL&UL: 40.0]","attendance":10.0,"rank":48},
+  {"name":"Aniket Vijay Patil","roll":"MBA202527-101","group":"I","total":83.42,"cert_id":"DT-2026-COMP-049","team_tier":"First","appreciation":"","project":"Sovereign Macro-Stress Early Warning System","capstone_eval":64.9,"capstone_score":42.5,"test_score":22.4,"test_breakdown":"22.40 [FDS: 20.0, SL&UL: 44.0]","attendance":8.52,"rank":49},
+  {"name":"Saikam Goutham Anand","roll":"MBA202527-301","group":"J","total":83.4,"cert_id":"DT-2026-COMP-050","team_tier":"Second","appreciation":"","project":"IMF Financial Soundness Indicators (FSIC) Financial Stress & Stability Analysis of Global Banking Systems","capstone_eval":63.77,"capstone_score":39.62,"test_score":24.15,"test_breakdown":"24.15 [FDS: 32.0, SL&UL: 37.0]","attendance":9.63,"rank":50},
+  {"name":"Bikash Kumar Senapati","roll":"MBA202527-021","group":"D","total":83.07,"cert_id":"DT-2026-COMP-051","team_tier":"Second","appreciation":"Yes","project":"Currency Regime Assessment & Exchange Rate Prediction Framework","capstone_eval":63.07,"capstone_score":39.62,"test_score":23.45,"test_breakdown":"23.45 [FDS: 30.0, SL&UL: 37.0]","attendance":10.0,"rank":51},
+  {"name":"Shambhavi M A","roll":"MBA202527-248","group":"A","total":82.9,"cert_id":"DT-2026-COMP-052","team_tier":"","appreciation":"","project":"Forecasting National Humanitarian Risk Trajectories","capstone_eval":62.9,"capstone_score":33.5,"test_score":29.4,"test_breakdown":"29.40 [FDS: 44.0, SL&UL: 40.0]","attendance":10.0,"rank":52},
+  {"name":"Mohnish Vasudev Acharya","roll":"MBA202527-041","group":"F","total":82.28,"cert_id":"DT-2026-COMP-053","team_tier":"","appreciation":"","project":"Sovereign Financial Distress Early Warning System Using IMF Fund Accounts","capstone_eval":63.02,"capstone_score":37.12,"test_score":25.9,"test_breakdown":"25.90 [FDS: 30.0, SL&UL: 44.0]","attendance":9.26,"rank":53},
+  {"name":"Shashwat Singh","roll":"MBA202527-245","group":"F","total":82.28,"cert_id":"DT-2026-COMP-054","team_tier":"","appreciation":"","project":"Sovereign Financial Distress Early Warning System Using IMF Fund Accounts","capstone_eval":63.02,"capstone_score":37.12,"test_score":25.9,"test_breakdown":"25.90 [FDS: 33.0, SL&UL: 41.0]","attendance":9.26,"rank":54},
+  {"name":"Khushi Sehgal","roll":"MBA202527-148","group":"F","total":81.93,"cert_id":"DT-2026-COMP-055","team_tier":"","appreciation":"","project":"Sovereign Financial Distress Early Warning System Using IMF Fund Accounts","capstone_eval":62.67,"capstone_score":37.12,"test_score":25.55,"test_breakdown":"25.55 [FDS: 33.0, SL&UL: 40.0]","attendance":9.26,"rank":55},
+  {"name":"Ayush Sharma","roll":"MBA202527-163","group":"A","total":81.85,"cert_id":"DT-2026-COMP-056","team_tier":"","appreciation":"","project":"Forecasting National Humanitarian Risk Trajectories","capstone_eval":61.85,"capstone_score":33.5,"test_score":28.35,"test_breakdown":"28.35 [FDS: 37.0, SL&UL: 44.0]","attendance":10.0,"rank":56},
+  {"name":"Mandalapu Pavan","roll":"MBA202527-287","group":"A","total":81.85,"cert_id":"DT-2026-COMP-057","team_tier":"","appreciation":"","project":"Forecasting National Humanitarian Risk Trajectories","capstone_eval":61.85,"capstone_score":33.5,"test_score":28.35,"test_breakdown":"28.35 [FDS: 38.0, SL&UL: 43.0]","attendance":10.0,"rank":57},
+  {"name":"Bajrang Kumar Sahu","roll":"MBA202527-015","group":"E","total":81.8,"cert_id":"DT-2026-COMP-058","team_tier":"Third","appreciation":"","project":"India's Agri-Food Trade: Predictive Analytics for Supply Chain Resilience","capstone_eval":63.65,"capstone_score":39.5,"test_score":24.15,"test_breakdown":"24.15 [FDS: 39.0, SL&UL: 30.0]","attendance":8.15,"rank":58},
+  {"name":"Divya Sachan","roll":"MBA202527-147","group":"F","total":81.62,"cert_id":"DT-2026-COMP-059","team_tier":"","appreciation":"","project":"Sovereign Financial Distress Early Warning System Using IMF Fund Accounts","capstone_eval":61.62,"capstone_score":37.12,"test_score":24.5,"test_breakdown":"24.50 [FDS: 30.0, SL&UL: 40.0]","attendance":10.0,"rank":59},
+  {"name":"Masum Hassan Khan","roll":"MBA202527-205","group":"I","total":81.36,"cert_id":"DT-2026-COMP-060","team_tier":"First","appreciation":"","project":"Sovereign Macro-Stress Early Warning System","capstone_eval":62.1,"capstone_score":42.5,"test_score":19.6,"test_breakdown":"19.60 [FDS: 15.0, SL&UL: 41.0]","attendance":9.26,"rank":60},
+  {"name":"G Yaswanth","roll":"MBA202527-019","group":"K","total":81.13,"cert_id":"DT-2026-COMP-061","team_tier":"","appreciation":"","project":"ProphetFX: An Algorithmic Early Warning System for Sovereign Currency Devaluation","capstone_eval":61.5,"capstone_score":35.25,"test_score":26.25,"test_breakdown":"26.25 [FDS: 45.0, SL&UL: 30.0]","attendance":9.63,"rank":61},
+  {"name":"Priyanka Garg","roll":"MBA202527-234","group":"A","total":81.13,"cert_id":"DT-2026-COMP-062","team_tier":"","appreciation":"","project":"Forecasting National Humanitarian Risk Trajectories","capstone_eval":61.5,"capstone_score":33.5,"test_score":28.0,"test_breakdown":"28.00 [FDS: 42.0, SL&UL: 38.0]","attendance":9.63,"rank":62},
+  {"name":"Nitin Kumar","roll":"MBA202527-242","group":"K","total":81.11,"cert_id":"DT-2026-COMP-063","team_tier":"","appreciation":"","project":"ProphetFX: An Algorithmic Early Warning System for Sovereign Currency Devaluation","capstone_eval":61.85,"capstone_score":35.25,"test_score":26.6,"test_breakdown":"26.60 [FDS: 30.0, SL&UL: 46.0]","attendance":9.26,"rank":63},
+  {"name":"shivam kumar tiwari","roll":"MBA202527-054","group":"K","total":80.78,"cert_id":"DT-2026-COMP-064","team_tier":"","appreciation":"","project":"ProphetFX: An Algorithmic Early Warning System for Sovereign Currency Devaluation","capstone_eval":61.15,"capstone_score":35.25,"test_score":25.9,"test_breakdown":"25.90 [FDS: 0.0, SL&UL: 37.0]","attendance":9.63,"rank":64},
+  {"name":"Dantuluri Saketh Varma","roll":"MBA202527-212","group":"C","total":80.76,"cert_id":"DT-2026-COMP-065","team_tier":"","appreciation":"","project":"Commodity Trade Index Analysis and Forecasting Using IMF CTOT Dataset","capstone_eval":61.5,"capstone_score":37.0,"test_score":24.5,"test_breakdown":"24.50 [FDS: 38.0, SL&UL: 32.0]","attendance":9.26,"rank":65},
+  {"name":"Yashendra Singh Kushwaha","roll":"MBA202527-182","group":"C","total":80.76,"cert_id":"DT-2026-COMP-066","team_tier":"","appreciation":"","project":"Commodity Trade Index Analysis and Forecasting Using IMF CTOT Dataset","capstone_eval":61.5,"capstone_score":37.0,"test_score":24.5,"test_breakdown":"24.50 [FDS: 32.0, SL&UL: 38.0]","attendance":9.26,"rank":66},
+  {"name":"Niby Saji","roll":"MBA202527-197","group":"A","total":80.76,"cert_id":"DT-2026-COMP-067","team_tier":"","appreciation":"","project":"Forecasting National Humanitarian Risk Trajectories","capstone_eval":61.5,"sans_breakdown":"33.5","capstone_score":33.5,"test_score":28.0,"test_breakdown":"28.00 [FDS: 40.0, SL&UL: 0.0]","attendance":9.26,"rank":67},
+  {"name":"Raj Guruprasad Chaware","roll":"MBA202527-227","group":"K","total":80.7,"cert_id":"DT-2026-COMP-068","team_tier":"","appreciation":"","project":"ProphetFX: An Algorithmic Early Warning System for Sovereign Currency Devaluation","capstone_eval":62.55,"capstone_score":35.25,"test_score":27.3,"test_breakdown":"27.30 [FDS: 35.0, SL&UL: 43.0]","attendance":8.15,"rank":68},
+  {"name":"Laxmi Rai","roll":"MBA202527-115","group":"B","total":80.58,"cert_id":"DT-2026-COMP-069","team_tier":"","appreciation":"","project":"Forecasting Food Commodity Prices in India","capstone_eval":61.32,"capstone_score":36.12,"test_score":25.2,"test_breakdown":"25.20 [FDS: 40.0, SL&UL: 32.0]","attendance":9.26,"rank":69},
+  {"name":"Nikunj Ramesh Choudhary","roll":"MBA202527-178","group":"F","total":79.4,"cert_id":"DT-2026-COMP-070","team_tier":"","appreciation":"Yes","project":"Sovereign Financial Distress Early Warning System Using IMF Fund Accounts","capstone_eval":61.62,"capstone_score":37.12,"test_score":24.5,"test_breakdown":"24.50 [FDS: 28.0, SL&UL: 42.0]","attendance":7.78,"rank":70},
+  {"name":"Gurram Pavan","roll":"MBA202527-299","group":"J","total":79.2,"cert_id":"DT-2026-COMP-071","team_tier":"Second","appreciation":"","project":"IMF Financial Soundness Indicators (FSIC) Financial Stress & Stability Analysis of Global Banking Systems","capstone_eval":59.57,"capstone_score":39.62,"test_score":19.95,"test_breakdown":"19.95 [FDS: 32.0, SL&UL: 25.0]","attendance":9.63,"rank":71},
+  {"name":"Vakkalagadda Namita","roll":"MBA202527-295","group":"F","total":79.17,"cert_id":"DT-2026-COMP-072","team_tier":"","appreciation":"","project":"Sovereign Financial Distress Early Warning System Using IMF Fund Accounts","capstone_eval":59.17,"capstone_score":37.12,"test_score":22.05,"test_breakdown":"22.05 [FDS: 33.0, SL&UL: 30.0]","attendance":10.0,"rank":72},
+  {"name":"K Jagajeet","roll":"MBA202527-218","group":"A","total":78.99,"cert_id":"DT-2026-COMP-073","team_tier":"","appreciation":"","project":"Forecasting National Humanitarian Risk Trajectories","capstone_eval":60.1,"capstone_score":33.5,"test_score":26.6,"test_breakdown":"26.60 [FDS: 46.0, SL&UL: 30.0]","attendance":8.89,"rank":73},
+  {"name":"Rajat Shalikram Nagapure","roll":"MBA202527-213","group":"B","total":78.85,"cert_id":"DT-2026-COMP-074","team_tier":"","appreciation":"","project":"Forecasting Food Commodity Prices in India","capstone_eval":59.22,"capstone_score":36.12,"test_score":23.1,"test_breakdown":"23.10 [FDS: 28.0, SL&UL: 38.0]","attendance":9.63,"rank":74},
+  {"name":"Vibhay singh","roll":"MBA202527-251","group":"K","total":78.33,"cert_id":"DT-2026-COMP-075","team_tier":"","appreciation":"","project":"ProphetFX: An Algorithmic Early Warning System for Sovereign Currency Devaluation","capstone_eval":58.7,"capstone_score":35.25,"test_score":23.45,"test_breakdown":"23.45 [FDS: 35.0, SL&UL: 32.0]","attendance":9.63,"rank":75},
+  {"name":"Anisha Joon","roll":"MBA202527-240","group":"B","total":77.8,"cert_id":"DT-2026-COMP-076","team_tier":"","appreciation":"Yes","project":"Forecasting Food Commodity Prices in India","capstone_eval":58.17,"capstone_score":36.12,"test_score":22.05,"test_breakdown":"22.05 [FDS: 28.0, SL&UL: 35.0]","attendance":9.63,"rank":76},
+  {"name":"Shivank Sharma","roll":"MBA202527-001","group":"B","total":77.62,"cert_id":"DT-2026-COMP-077","team_tier":"","appreciation":"","project":"Forecasting Food Commodity Prices in India","capstone_eval":61.32,"capstone_score":36.12,"test_score":25.2,"test_breakdown":"25.20 [FDS: 30.0, SL&UL: 42.0]","attendance":6.3,"rank":77},
+  {"name":"Mukul Sharma","roll":"MBA202527-023","group":"K","total":77.61,"cert_id":"DT-2026-COMP-078","team_tier":"","appreciation":"","project":"ProphetFX: An Algorithmic Early Warning System for Sovereign Currency Devaluation","capstone_eval":58.35,"capstone_score":35.25,"test_score":23.1,"test_breakdown":"23.10 [FDS: 35.0, SL&UL: 31.0]","attendance":9.26,"rank":78},
+  {"name":"KHUSHI A C","roll":"MBA202527-089","group":"D","total":77.43,"cert_id":"DT-2026-COMP-079","team_tier":"Second","appreciation":"","project":"Currency Regime Assessment & Exchange Rate Prediction Framework","capstone_eval":58.17,"capstone_score":39.62,"test_score":18.55,"test_breakdown":"18.55 [FDS: 33.0, SL&UL: 20.0]","attendance":9.26,"rank":79},
+  {"name":"Thupakula Sai Gokul Reddy","roll":"MBA202527-291","group":"A","total":76.91,"cert_id":"DT-2026-COMP-080","team_tier":"","appreciation":"","project":"Forecasting National Humanitarian Risk Trajectories","capstone_eval":57.65,"capstone_score":33.5,"test_score":24.15,"test_breakdown":"24.15 [FDS: 37.0, SL&UL: 32.0]","attendance":9.26,"rank":80},
+  {"name":"Arjun Kumar Sindhu","roll":"MBA202527-056","group":"G","total":75.95,"cert_id":"DT-2026-COMP-081","team_tier":"","appreciation":"","project":"Final Project Report on: IMF Dataset on Consumer Price Index","capstone_eval":55.95,"capstone_score":37.75,"test_score":18.2,"test_breakdown":"18.20 [FDS: 10.0, SL&UL: 42.0]","attendance":10.0,"rank":81},
+  {"name":"Tanishka Singh","roll":"MBA202527-090","group":"C","total":75.88,"cert_id":"DT-2026-COMP-082","team_tier":"","appreciation":"","project":"Commodity Trade Index Analysis and Forecasting Using IMF CTOT Dataset","capstone_eval":56.25,"capstone_score":37.0,"test_score":19.25,"test_breakdown":"19.25 [FDS: 15.0, SL&UL: 40.0]","attendance":9.63,"rank":82},
+  {"name":"Gowtham Babu Marripudi","roll":"MBA202527-298","group":"C","total":73.06,"cert_id":"DT-2026-COMP-083","team_tier":"","appreciation":"","project":"Commodity Trade Index Analysis and Forecasting Using IMF CTOT Dataset","capstone_eval":53.8,"capstone_score":37.0,"test_score":16.8,"test_breakdown":"16.80 [FDS: 18.0, SL&UL: 30.0]","attendance":9.26,"rank":83},
+  {"name":"Panchireddy.Mahesh","roll":"MBA 202527-294","group":"B","total":66.43,"cert_id":"DT-2026-COMP-084","team_tier":"","appreciation":"","project":"Forecasting Food Commodity Prices in India","capstone_eval":46.82,"capstone_score":32.0,"test_score":23.8,"test_breakdown":"23.80 [FDS: 33.0, SL&UL: 35.0]","attendance":9.63,"rank":84},
+  {"name":"Vijay pratap singh bhadoria","roll":"MBA202527-003","group":"G","total":48.0,"cert_id":"DT-2026-COMP-085","team_tier":"","appreciation":"","project":"Final Project Report on: IMF Dataset on Consumer Price Index","capstone_eval":28.0,"capstone_score":0.0,"test_score":28.0,"test_breakdown":"28.00 [FDS: 35.0, SL&UL: 45.0]","attendance":10.0,"rank":85},
+  {"name":"Muvvala Venkata Soma Arun Yadav","roll":"MBA202527-284","group":"G","total":46.6,"cert_id":"DT-2026-COMP-086","team_tier":"","appreciation":"","project":"Final Project Report on: IMF Dataset on Consumer Price Index","capstone_eval":26.6,"capstone_score":0.0,"test_score":26.6,"test_breakdown":"26.60 [FDS: 35.0, SL&UL: 41.0]","attendance":10.0,"rank":86},
+  {"name":"M Venkat Praneeth","roll":"MBA202527-290","group":"G","total":46.25,"cert_id":"DT-2026-COMP-087","team_tier":"","appreciation":"","project":"Final Project Report on: IMF Dataset on Consumer Price Index","capstone_eval":26.25,"capstone_score":0.0,"test_score":26.25,"test_breakdown":"26.25 [FDS: 32.0, SL&UL: 43.0]","attendance":10.0,"rank":87},
+  {"name":"Parvesh Mustakim","roll":"MBA202527-122","group":"G","total":42.34,"cert_id":"DT-2026-COMP-088","team_tier":"","appreciation":"","project":"Final Project Report on: IMF Dataset on Consumer Price Index","capstone_eval":23.45,"capstone_score":0.0,"test_score":23.45,"test_breakdown":"23.45 [FDS: 47.0, SL&UL: 20.0]","attendance":8.89,"rank":88},
+  {"name":"Ayush sah","roll":"MBA202527-097","group":"G","total":33.0,"cert_id":"DT-2026-COMP-089","team_tier":"","appreciation":"","project":"Final Project Report on: IMF Dataset on Consumer Price Index","capstone_eval":15.0,"capstone_score":0.0,"test_score":15.0,"test_breakdown":"15.00 [FDS: 10.0, SL&UL: 5.0]","attendance":8.0,"rank":89}
+];
+
+        let parsedDynamicDataset = [...studentDatasetArray];
+        let currentRenderPage = 1;
+        const pageRowLimitCount = 10;
+
+        const globalLogoPath = "NORTH CAROLINA-LOGO-NorthCARD_Square.png";
+
+        function refreshLeaderboardGrid() {
+            const tableBody = document.getElementById('leaderboardDataBody');
+            tableBody.innerHTML = '';
+
+            const offsetStart = (currentRenderPage - 1) * pageRowLimitCount;
+            const offsetEnd = Math.min(offsetStart + pageRowLimitCount, parsedDynamicDataset.length);
+            const activePageSlice = parsedDynamicDataset.slice(offsetStart, offsetEnd);
+
+            if (activePageSlice.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="6" class="px-6 py-12 text-center text-slate-400 font-semibold"><i class="fa-regular fa-folder-open text-xl block mb-2 opacity-50"></i> No records match the lookup query.</td></tr>`;
+                document.getElementById('paginationMetricsCounter').innerText = "Displaying 0 of 0 entries";
+                document.getElementById('paginationControlPills').innerHTML = '';
+                return;
+            }
+
+            activePageSlice.forEach(student => {
+                const tr = document.createElement('tr');
+                tr.className = "ui-row border-b border-slate-500/10 transition-colors duration-150";
+
+                let medalBadge = `<span class="font-bold opacity-50 font-mono">${student.rank}</span>`;
+                if(student.rank === 1) medalBadge = `<span class="inline-flex w-5 h-5 bg-[#f5c21b] text-slate-950 rounded-full items-center justify-center font-black text-[10px] shadow"><i class="fa-solid fa-crown"></i></span>`;
+                if(student.rank === 2) medalBadge = `<span class="inline-flex w-5 h-5 bg-slate-400 text-slate-950 rounded-full items-center justify-center font-black text-[10px] shadow">2</span>`;
+                if(student.rank === 3) medalBadge = `<span class="inline-flex w-5 h-5 bg-amber-700 text-white rounded-full items-center justify-center font-black text-[10px] shadow">3</span>`;
+
+                let tierBadgeLabel = '';
+                if (['H', 'I'].includes(student.group)) {
+                    tierBadgeLabel = `<span class="text-[9px] px-1.5 py-0.5 rounded font-black bg-amber-500/10 text-[#f5c21b] border border-amber-500/20 uppercase">Tier 1</span>`;
+                } else if (['D', 'J'].includes(student.group)) {
+                    tierBadgeLabel = `<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-slate-500/10 text-slate-400 border border-slate-500/20 uppercase">Tier 2</span>`;
+                } else if (student.group === 'E') {
+                    tierBadgeLabel = `<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-amber-900/10 text-amber-600 border border-amber-800/20 uppercase">Tier 3</span>`;
+                }
+
+                let distinctionMarkup = student.total > 75 ? `<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"><i class="fa-solid fa-award text-[8px]"></i> Distinction</span>` : '';
+                let appreciationMarkup = student.appreciation === 'Yes' ? `<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-amber-500/10 text-amber-600 dark:text-amber-500 border border-amber-500/20"><i class="fa-solid fa-star text-[8px]"></i> Special Appreciation Honours</span>` : '';
+
+                tr.innerHTML = `
+                    <td class="px-4 py-3.5 text-center font-semibold">${medalBadge}</td>
+                    <td class="px-6 py-3.5">
+                        <div class="font-bold text-sm tracking-tight leading-tight">${student.name}</div>
+                        <div class="text-[10px] opacity-60 font-mono tracking-tight mt-0.5 flex flex-wrap items-center gap-1.5">
+                            <span>ID: ${student.roll}</span>
+                            ${tierBadgeLabel}
+                            ${distinctionMarkup}
+                            ${appreciationMarkup}
+                        </div>
+                    </td>
+                    <td class="px-4 py-3.5 text-center"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-slate-500/10 rounded border border-slate-500/10 font-mono">${student.group}</span></td>
+                    <td class="px-6 py-3.5 max-w-xs"><div class="text-[11px] font-medium opacity-70 line-clamp-2 leading-relaxed" title="${student.project}">${student.project}</div></td>
+                    <td class="px-4 py-3.5 text-center font-extrabold text-[#f5c21b] font-mono text-sm tracking-tight">${student.total.toFixed(2)}</td>
+                    <td class="px-6 py-3.5 text-center">
+                        <button onclick="executeTargetedScorecardPrint(${student.rank})" class="text-[10px] bg-slate-500/10 hover:bg-[#f5c21b] border border-slate-500/20 hover:border-transparent hover:text-slate-950 px-2.5 py-1.5 rounded font-bold transition flex items-center justify-center gap-1.5 mx-auto cursor-pointer shadow-sm">
+                            <i class="fa-solid fa-print"></i> Print Card
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+
+            document.getElementById('paginationMetricsCounter').innerText = `Displaying ${offsetStart + 1} to ${offsetEnd} of ${parsedDynamicDataset.length} student records`;
+            setupPaginationInterfaceControls();
+        }
+
+        function setupPaginationInterfaceControls() {
+            const blockBox = document.getElementById('paginationControlPills');
+            blockBox.innerHTML = '';
+            const totalAvailablePages = Math.ceil(parsedDynamicDataset.length / pageRowLimitCount);
+
+            if(totalAvailablePages <= 1) return;
+
+            const prevPill = document.createElement('button');
+            prevPill.className = `px-2 py-1 text-[10px] font-bold rounded bg-slate-500/10 border border-slate-500/10 hover:bg-slate-500/20 transition cursor-pointer ${currentRenderPage === 1 ? 'opacity-30 pointer-events-none' : ''}`;
+            prevPill.innerHTML = `<i class="fa-solid fa-chevron-left"></i>`;
+            prevPill.onclick = () => { if(currentRenderPage > 1) { currentRenderPage--; refreshLeaderboardGrid(); }};
+            blockBox.appendChild(prevPill);
+
+            for (let i = 1; i <= totalAvailablePages; i++) {
+                if (i === 1 || i === totalAvailablePages || (i >= currentRenderPage - 1 && i <= currentRenderPage + 1)) {
+                    const pagePill = document.createElement('button');
+                    pagePill.className = `w-7 h-7 text-[10px] font-bold rounded border transition cursor-pointer ${currentRenderPage === i ? 'brand-header-bg text-gold border-[#f5c21b]' : 'bg-slate-500/5 border-slate-500/10 hover:bg-slate-500/20'}`;
+                    pagePill.innerText = i;
+                    pagePill.onclick = () => { currentRenderPage = i; refreshLeaderboardGrid(); };
+                    blockBox.appendChild(pagePill);
+                } else if (i === currentRenderPage - 2 || i === currentRenderPage + 2) {
+                    const dots = document.createElement('span');
+                    dots.className = "px-0.5 opacity-40 text-xs font-bold font-mono select-none";
+                    dots.innerText = "...";
+                    blockBox.appendChild(dots);
+                }
+            }
+
+            const nextPill = document.createElement('button');
+            nextPill.className = `px-2 py-1 text-[10px] font-bold rounded bg-slate-500/10 border border-slate-500/10 hover:bg-slate-500/20 transition cursor-pointer ${currentRenderPage === totalAvailablePages ? 'opacity-30 pointer-events-none' : ''}`;
+            nextPill.innerHTML = `<i class="fa-solid fa-chevron-right"></i>`;
+            nextPill.onclick = () => { if(currentRenderPage < totalAvailablePages) { currentRenderPage++; refreshLeaderboardGrid(); }};
+            blockBox.appendChild(nextPill);
+        }
+
+        function processSearchQuery() {
+            const rawTargetInput = document.getElementById('cohortSearchInput').value.toLowerCase().trim();
+            parsedDynamicDataset = studentDatasetArray.filter(item => 
+                item.name.toLowerCase().includes(rawTargetInput) || 
+                item.roll.toLowerCase().includes(rawTargetInput)
+            );
+            currentRenderPage = 1;
+            refreshLeaderboardGrid();
+        }
+
+        function toggleColorThemeMode() {
+            const bodyNode = document.body;
+            const toggleIcon = document.getElementById('themeToggleIcon');
+            const toggleText = document.getElementById('themeToggleText');
+
+            if (bodyNode.classList.contains('light-theme')) {
+                bodyNode.classList.remove('light-theme');
+                bodyNode.classList.add('dark-theme');
+                toggleIcon.className = "fa-solid fa-sun";
+                toggleText.innerText = "Light Mode";
+            } else {
+                bodyNode.classList.remove('dark-theme');
+                bodyNode.classList.add('light-theme');
+                toggleIcon.className = "fa-solid fa-moon";
+                toggleText.innerText = "Dark Mode";
+            }
+        }
+
+        // HIGH-RELIABILITY ISOLATED PROGRAMMATIC PRINT WINDOW STREAM HANDLERS
+        function executeGlobalDataPrint() {
+            const nativePrintStreamWindow = window.open('', '_blank');
+            
+            let tableRowsTemplateString = '';
+            studentDatasetArray.forEach(item => {
+                tableRowsTemplateString += `
+                    <tr>
+                        <td style="text-align:center; font-weight:bold; border:1px solid #cbd5e1; padding:6px;">${item.rank}</td>
+                        <td style="border:1px solid #cbd5e1; padding:6px;"><strong>${item.name}</strong><br><small style="color:#475569;">ID: ${item.roll}</small></td>
+                        <td style="text-align:center; border:1px solid #cbd5e1; padding:6px; font-family:monospace;">${item.group}</td>
+                        <td style="border:1px solid #cbd5e1; padding:6px; font-size:11px;">${item.project}</td>
+                        <td style="text-align:center; font-weight:bold; border:1px solid #cbd5e1; padding:6px; color:#1a2530;">${item.total.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+
+            nativePrintStreamWindow.document.write(`
+                <html>
+                <head>
+                    <title>NorthCARD Leaderboard Ledger Register</title>
+                    <style>
+                        @page { margin: 20mm; size: landscape; }
+                        body { font-family: 'Plus Jakarta Sans', sans-serif; padding: 0; margin: 0; color: #000; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; page-break-inside: auto; }
+                        tr { page-break-inside: avoid; page-break-after: auto; }
+                        th { background-color: #f1f5f9; padding: 8px; border: 1px solid #94a3b8; font-size: 11px; text-transform: uppercase; }
+                        .header-container { display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #1a2530; padding-bottom: 10px; margin-bottom: 20px; }
+                        .logo-img { width: 55px; height: 55px; object-fit: cover; border-radius: 4px; }
+                        .footer-container { display: block; text-align: center; margin-top: 40px; font-size: 10px; color: #71717a; text-transform: uppercase; tracking: 1px; font-weight: bold; page-break-inside: avoid; }
+                    </style>
+                </head>
+                <body onload="setTimeout(function(){ window.print(); window.close(); }, 500);">
+                    <div class="header-container">
+                        <div style="text-align: left;">
+                            <h2 style="margin:0; text-transform:uppercase; color:#1a2530; font-size:24px; font-weight: 900;">NorthCARD</h2>
+                            <p style="margin:4px 0 0 0; font-size:12px; color:#475569; font-weight:bold; text-transform: uppercase; tracking-wide">Cohort 2026 Complete Academic Merit Performance Registry</p>
+                        </div>
+                        <div>
+                            <img src="${globalLogoPath}" class="logo-img" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:7%;">Rank</th>
+                                <th style="text-align:left;">Student Candidate Profile</th>
+                                <th style="width:8%;">Group</th>
+                                <th style="text-align:left;">Assigned Capstone Project Milestone Initiative</th>
+                                <th style="width:12%;">Total Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${tableRowsTemplateString}
+                        </tbody>
+                    </table>
+                    <div class="footer-container">©2026. All Rights Reserved. NorthCARD.</div>
+                </body>
+                </html>
+            `);
+            nativePrintStreamWindow.document.close();
+        }
+
+        function executeTargetedScorecardPrint(rankIdValue) {
+            const targetStudentNode = studentDatasetArray.find(item => item.rank === rankIdValue);
+            if(!targetStudentNode) return;
+
+            // Compute isolated programmatic scorecard values alteration layers safely
+            const mathematicallyAdjustedScoreValue = (targetStudentNode.attendance + 10).toFixed(2);
+
+            const printStreamWindow = window.open('', '_blank');
+            printStreamWindow.document.write(`
+                <html>
+                <head>
+                    <title>Academic Scorecard Card — ${targetStudentNode.name}</title>
+                    <style>
+                        @page { margin: 20mm; size: portrait; }
+                        body { font-family: 'Plus Jakarta Sans', sans-serif; padding: 0; margin: 0; color: #000; line-height: 1.5; }
+                        .metric-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+                        .metric-table th, .metric-table td { border: 1px solid #cbd5e1; padding: 10px; }
+                        .metric-table th { background-color: #f1f5f9; text-align: left; font-weight: bold; text-transform: uppercase; font-size: 11px; }
+                        .header-container { display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #1a2530; padding-bottom: 15px; margin-bottom: 30px; }
+                        .logo-img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; }
+                        .footer-container { text-align: center; margin-top: 50px; font-size: 10px; color: #71717a; text-transform: uppercase; tracking: 1px; font-weight: bold; border-top: 1px dashed #cbd5e1; padding-top: 15px; page-break-inside: avoid; }
+                    </style>
+                </head>
+                <body onload="setTimeout(function(){ window.print(); window.close(); }, 500);">
+                    <div class="header-container">
+                        <div style="text-align: left;">
+                            <h2 style="font-size: 32px; font-weight: 900; text-transform: uppercase; margin: 0; color: #1a2530; letter-spacing:-0.5px;">NorthCARD</h2>
+                            <p style="font-size: 12px; font-weight: 700; color: #71717a; text-transform: uppercase; margin: 4px 0 0 0;">Official Performance Scorecard</p>
+                        </div>
+                        <div>
+                            <img src="${globalLogoPath}" class="logo-img" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 13px; border: 1px solid #e4e4e7; background-color: #fafafa; padding: 15px; border-radius: 6px;">
+                        <div>
+                            <p style="margin: 3px 0;"><strong>Student Name:</strong> ${targetStudentNode.name}</p>
+                            <p style="margin: 3px 0;"><strong>Roll Registration Code:</strong> ${targetStudentNode.roll}</p>
+                            <p style="margin: 3px 0;"><strong>Group Allocation:</strong> Group ${targetStudentNode.group}</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="margin: 3px 0;"><strong>Merit Standings Rank:</strong> Rank #${targetStudentNode.rank} of 89</p>
+                            <p style="margin: 3px 0;"><strong>System Document Token ID:</strong> ${targetStudentNode.cert_id}</p>
+                            <p style="margin: 3px 0;"><strong>Academic Standing:</strong> ${targetStudentNode.total > 75 ? 'Distinction' : 'Satisfactory'}</p>
+                            <p style="margin: 3px 0;"><strong>Special Recognition:</strong> ${targetStudentNode.appreciation === 'Yes' ? 'Special Appreciation Honours' : 'None'}</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="font-size: 11px; text-transform: uppercase; color: #71717a; margin: 0 0 6px 0;">Assigned Research Capstone Agenda Milestone</h4>
+                        <div style="border: 1px solid #cbd5e1; padding: 12px; border-radius: 4px; font-size: 13px; font-weight: 600; color: #1a2530; background-color: #f1f5f9; line-height: 1.4;">
+                            ${targetStudentNode.project}
+                        </div>
+                    </div>
+
+                    <h4 style="font-size: 11px; text-transform: uppercase; color: #71717a; margin: 0 0 8px 0;">Evaluation Weight Component Splitting Breakdown</h4>
+                    <table class="metric-table">
+                        <thead>
+                            <tr>
+                                <th>Evaluation Matrix Parameter Segments</th>
+                                <th style="text-align: center; width: 150px;">Score Secured</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Capstone Evaluation Marks Metric Split (Weight Target: 45 Marks)</td>
+                                <td style="text-align: center; font-weight: bold;">${targetStudentNode.capstone_score.toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                                <td>Core Written Examinations Metrics Evaluation Parameters Phase Value [${targetStudentNode.test_breakdown}]</td>
+                                <td style="text-align: center; font-weight: bold;">${targetStudentNode.test_score.toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600;">Attendance + Participation + Assignments (Weight Target: 20 Marks)</td>
+                                <td style="text-align: center; font-weight: bold;">${mathematicallyAdjustedScoreValue}</td>
+                            </tr>
+                            <tr style="background-color: #fafafa; font-size: 14px;">
+                                <td style="font-weight: 800; text-transform: uppercase; border: 2px solid #1a2530;">Aggregate Weighted Composite Rank Score</td>
+                                <td style="text-align: center; font-weight: 900; color: #1a2530; border: 2px solid #1a2530; font-size:16px;">${targetStudentNode.total.toFixed(2)}%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="footer-container">©2026. All Rights Reserved. NorthCARD.</div>
+                </body>
+                </html>
+            `);
+            printStreamWindow.document.close();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            refreshLeaderboardGrid();
+        });
+    </script>
+</body>
+</html>
